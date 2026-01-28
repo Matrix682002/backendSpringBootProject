@@ -1,0 +1,56 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: my-sentiment-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: com.example.demo.model
+    properties:
+      session:
+        timeout:
+          ms: 45000
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/journaldb}
+      database: ${MONGODB_DATABASE:journaldb}
+      auto-index: true
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          ssl:
+            trust: smtp.gmail.com
+            protocols: TLSv1.2
+          auth: true
+          starttls:
+            enable: true
+server:
+  port: ${SERVER_PORT:8080}
+
+weather:
+  api:
+    key: ${WEATHER_API_KEY:}
+
+jwt:
+  secret: ${JWT_SECRET:default-dev-secret-key-min-64-chars-required-for-hmac-sha256}
+
+
+
+
+
