@@ -77,7 +77,3 @@ src/main/java/com/example/demo/
 | Admin      | `GET /admin/all-users`, `POST /admin/create-admin-user`, `GET /admin/clear-app-cache` |
 
 Protected routes use header: `Authorization: Bearer <JWT>`.
-
-## License
-
-MIT
